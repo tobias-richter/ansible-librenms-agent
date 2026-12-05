@@ -7,6 +7,8 @@
     mode: "0750"
     owner: "{{ librenms_agent_snmp_owner }}"
     group: "{{ librenms_agent_snmp_group }}"
+  no_log: "{{ ansible_verbosity < 3 }}"
+  diff: false
   notify: Restart snmpd
 
 - name: "SNMP :  pihole : configure pihole apiurl."
@@ -17,4 +19,7 @@
     mode: "0750"
     owner: "{{ librenms_agent_snmp_owner }}"
     group: "{{ librenms_agent_snmp_group }}"
+  # API_AUTH_KEY sits next to API_URL in the script and would show up as diff context.
+  no_log: "{{ ansible_verbosity < 3 }}"
+  diff: false
   notify: Restart snmpd
