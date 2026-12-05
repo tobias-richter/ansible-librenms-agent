@@ -6,4 +6,6 @@
     mode: "0640"
     owner: "{{ librenms_agent_snmp_owner }}"
     group: "{{ librenms_agent_snmp_group }}"
+  no_log: "{{ ansible_verbosity < 3 }}"
+  diff: false
   notify: Restart snmpd
